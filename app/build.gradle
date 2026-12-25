@@ -1,16 +1,16 @@
 plugins {
-    id 'com.android.application'
-    id 'com.chaquo.python'
+    id 'com.android.application' 
+    id 'com.chaquo.python' 
 }
 
 android {
     namespace 'com.piyasbot.app'
-    compileSdk 34
+    compileSdk 33
 
     defaultConfig {
         applicationId "com.piyasbot.app"
         minSdk 24
-        targetSdk 34
+        targetSdk 33
         versionCode 1
         versionName "1.0"
 
