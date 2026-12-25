@@ -2713,7 +2713,7 @@ async def api_login(request):
     tok = _make_session_token()
     _sessions[tok] = {"username": u, "is_admin": user_rec.get("is_admin", False)}
     resp = aiohttp.web.json_response({"ok": True, "is_admin": user_rec.get("is_admin", False)})
-    resp.set_cookie("session", tok, max_age=86400 * 7, httponly=True)
+    resp.set_cookie("session", tok, max_age=86400 * 7, httponly=True, samesite="Lax")
     return resp
 
 
@@ -3570,7 +3570,7 @@ async def api_admin_create_coupon(request):
     codes = []
     now_t = time.time()
     for _ in range(count):
-        code = "NH-" + secrets.token_hex(4).upper()
+        code = "PIYAS-" + secrets.token_hex(4).upper()
         coupons[code] = {"credits": credits, "created": now_t, "used_by": None}
         codes.append(code)
     save_coupons(coupons)
